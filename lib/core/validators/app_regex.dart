@@ -1,4 +1,4 @@
-abstract class AppRegex {
+abstract final class AppRegex {
   static final Pattern _emailPattern = RegExp(
     r'^[\w\-\.]+@([\w]+\.)+[\w]{2,4}$',
   );

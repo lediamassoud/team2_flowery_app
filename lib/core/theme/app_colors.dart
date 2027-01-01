@@ -1,8 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-class AppColors {
-  const AppColors._();
-
+abstract final class AppColors {
   static const neutral10 = Color(0xFFFEFEFE);
   static const neutral20 = Color(0xFFFDFDFD);
   static const neutral30 = Color(0xFFFCFCFC);

@@ -1,5 +1,6 @@
 import 'package:flowery/core/theme/app_colors.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:material_ui/material_ui.dart';
 
 @immutable
@@ -27,9 +28,7 @@ class AppSemanticColors extends ThemeExtension<AppSemanticColors> {
   }
 }
 
-class AppTypography {
-  const AppTypography._();
-
+abstract final class AppTypography {
   static final TextTheme textTheme = TextTheme(
     displayLarge: TextStyle(
       fontSize: 80.sp,
@@ -120,9 +119,7 @@ class AppTypography {
   );
 }
 
-class AppTheme {
-  const AppTheme._();
-
+abstract final class AppTheme {
   static const String fontFamily = 'Inter';
 
   static const double radiusCard = 16;
@@ -162,16 +159,15 @@ class AppTheme {
   );
 
   static ThemeData light() {
-    final textTheme = AppTypography.textTheme.apply(
-      fontFamily: fontFamily,
-      bodyColor: AppColors.inkBase,
-      displayColor: AppColors.inkBase,
-    );
+    final textTheme = GoogleFonts.interTextTheme(AppTypography.textTheme)
+        .apply(
+          bodyColor: AppColors.inkBase,
+          displayColor: AppColors.inkBase,
+        );
 
     final base = ThemeData(
       useMaterial3: true,
       colorScheme: _scheme,
-      fontFamily: fontFamily,
       scaffoldBackgroundColor: AppColors.white,
       textTheme: textTheme,
     );

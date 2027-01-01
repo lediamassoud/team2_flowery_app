@@ -1,4 +1,4 @@
-abstract class StorageKeys {
+abstract final class StorageKeys {
   static const String accessToken = 'access_token';
   static const String isLoggedIn = 'is_logged_in';
   static const String userModel = 'user_model';

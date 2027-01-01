@@ -1,4 +1,4 @@
-abstract class AppEndpoints {
+abstract final class AppEndpoints {
   static const String baseUrl = 'https://flower.elevateegy.com/api/v1';
 
   static const String forgetPasswordEndpoint = '/auth/forgotPassword';

@@ -76,7 +76,7 @@ extension StringValidation on String? {
   }
 }
 
-class AppValidators {
+abstract final class AppValidators {
   static String? validateEmail(String? value) => value.validateEmail;
 
   static String? validatePassword(String? value) => value.validatePassword;
@@ -101,22 +101,5 @@ class AppValidators {
     }
 
     return null;
-  }
-}
-
-class Validators {
-  static bool isEmail(String v) =>
-      RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(v.trim());
-
-  static String? email(String? v) =>
-      (v == null || !isEmail(v)) ? 'This Email is not valid' : null;
-
-  static String? password(String? v) {
-    final p = v ?? '';
-    final ok =
-        p.length >= 6 &&
-        RegExp(r'[A-Z]').hasMatch(p) &&
-        RegExp(r'\d').hasMatch(p);
-    return ok ? null : 'Password is not valid';
   }
 }

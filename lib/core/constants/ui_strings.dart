@@ -1,3 +1,1 @@
-class AppStrings {
-  AppStrings._();
-}
+abstract final class AppStrings {}

@@ -1,4 +1,4 @@
-abstract class ValidationConstants {
+abstract final class ValidationConstants {
   static const String emailRequired = 'Email is required';
   static const String invalidEmail = 'Please enter a valid email address';
 
