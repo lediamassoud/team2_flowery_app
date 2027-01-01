@@ -1,8 +1,4 @@
 import 'package:dio/dio.dart';
-import 'package:flowery/config/di/di.dart';
-import 'package:flowery/config/router/app_router.dart';
-import 'package:flowery/config/router/app_routes.dart';
-import 'package:flowery/config/services/session_manager.dart';
 import 'package:flowery/config/services/token_service.dart';
 import 'package:injectable/injectable.dart';
 
@@ -36,8 +32,6 @@ class AuthInterceptor extends Interceptor {
     if (err.response?.statusCode == 401) {
       clearToken();
       await _tokenService.deleteToken();
-      getIt<SessionManager>().notifySessionExpired();
-      appRouter.go(AppRoutes.signIn);
     }
     handler.next(err);
   }

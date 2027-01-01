@@ -1,49 +1,12 @@
-import 'package:equatable/equatable.dart';
+import 'package:freezed_annotation/freezed_annotation.dart';
 
-class BaseState<T> extends Equatable {
-  final bool isLoading;
-  final String? errorMessage;
-  final T? data;
-  final bool clearError;
+part 'base_state.freezed.dart';
 
-  const BaseState({
-    this.isLoading = false,
-    this.errorMessage,
-    this.data,
-    this.clearError = false,
-  });
-
-  BaseState<T> copyWith({
-    bool? isLoading,
+@freezed
+abstract class BaseState<T> with _$BaseState<T> {
+  const factory BaseState({
+    @Default(false) bool isLoading,
     String? errorMessage,
     T? data,
-    bool clearError = false,
-  }) {
-    return BaseState<T>(
-      isLoading: isLoading ?? this.isLoading,
-      errorMessage: clearError ? null : (errorMessage ?? this.errorMessage),
-      data: data ?? this.data,
-    );
-  }
-
-  @override
-  List<Object?> get props => [isLoading, errorMessage, data];
-}
-
-class CartBaseState<T> extends Equatable {
-  final bool isError;
-  final bool isEmpty;
-  final T? data;
-  const CartBaseState({this.isError = false, this.isEmpty = false, this.data});
-
-  CartBaseState<T> copyWith({bool? isError, bool? isEmpty, T? data}) {
-    return CartBaseState<T>(
-      isError: isError ?? this.isError,
-      isEmpty: isEmpty ?? this.isEmpty,
-      data: data ?? this.data,
-    );
-  }
-
-  @override
-  List<Object?> get props => [isError, isEmpty, data];
+  }) = _BaseState<T>;
 }
