@@ -19,7 +19,11 @@ class AuthInterceptor extends Interceptor {
   ) async {
     final token = _accessToken ?? await _tokenService.getToken();
     if (token != null && token.isNotEmpty) {
-      options.headers['token'] = token;
+      //token in header
+      //options.headers['token'] = token;
+      //if the token in authorization not in header
+      final normalizedToken = token.startsWith('Bearer ') ? token : 'Bearer $token';
+      options.headers['Authorization'] = normalizedToken;
     }
     handler.next(options);
   }

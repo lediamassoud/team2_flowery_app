@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$BaseState<T> {
 
- bool get isLoading; String? get errorMessage; T? get data;
+ bool get isLoading; String? get errorMessage; T? get data; bool? get clearError;
 /// Create a copy of BaseState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -27,20 +27,20 @@ $BaseStateCopyWith<T, BaseState<T>> get copyWith => _$BaseStateCopyWithImpl<T, B
 @override
 bool operator ==(Object other) {
   final _this = this as BaseState<T>;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is BaseState<T>&&(identical(other.isLoading, _this.isLoading) || other.isLoading == _this.isLoading)&&(identical(other.errorMessage, _this.errorMessage) || other.errorMessage == _this.errorMessage)&&const DeepCollectionEquality().equals(other.data, _this.data));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is BaseState<T>&&(identical(other.isLoading, _this.isLoading) || other.isLoading == _this.isLoading)&&(identical(other.errorMessage, _this.errorMessage) || other.errorMessage == _this.errorMessage)&&const DeepCollectionEquality().equals(other.data, _this.data)&&(identical(other.clearError, _this.clearError) || other.clearError == _this.clearError));
 }
 
 
 @override
 int get hashCode {
   final _this = this as BaseState<T>;
-  return Object.hash(runtimeType,_this.isLoading,_this.errorMessage,const DeepCollectionEquality().hash(_this.data));
+  return Object.hash(runtimeType,_this.isLoading,_this.errorMessage,const DeepCollectionEquality().hash(_this.data),_this.clearError);
 }
 
 @override
 String toString() {
   final _this = this as BaseState<T>;
-  return 'BaseState<$T>(isLoading: ${_this.isLoading}, errorMessage: ${_this.errorMessage}, data: ${_this.data})';
+  return 'BaseState<$T>(isLoading: ${_this.isLoading}, errorMessage: ${_this.errorMessage}, data: ${_this.data}, clearError: ${_this.clearError})';
 }
 
 
@@ -51,7 +51,7 @@ abstract mixin class $BaseStateCopyWith<T,$Res>  {
   factory $BaseStateCopyWith(BaseState<T> value, $Res Function(BaseState<T>) _then) = _$BaseStateCopyWithImpl;
 @useResult
 $Res call({
- bool isLoading, String? errorMessage, T? data
+ bool isLoading, String? errorMessage, T? data, bool? clearError
 });
 
 
@@ -68,12 +68,13 @@ class _$BaseStateCopyWithImpl<T,$Res>
 
 /// Create a copy of BaseState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? isLoading = null,Object? errorMessage = freezed,Object? data = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? isLoading = null,Object? errorMessage = freezed,Object? data = freezed,Object? clearError = freezed,}) {
   return _then(BaseState(
 isLoading: null == isLoading ? _self.isLoading : isLoading // ignore: cast_nullable_to_non_nullable
 as bool,errorMessage: freezed == errorMessage ? _self.errorMessage : errorMessage // ignore: cast_nullable_to_non_nullable
 as String?,data: freezed == data ? _self.data : data // ignore: cast_nullable_to_non_nullable
-as T?,
+as T?,clearError: freezed == clearError ? _self.clearError : clearError // ignore: cast_nullable_to_non_nullable
+as bool?,
   ));
 }
 
@@ -158,10 +159,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool isLoading,  String? errorMessage,  T? data)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool isLoading,  String? errorMessage,  T? data,  bool? clearError)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _BaseState() when $default != null:
-return $default(_that.isLoading,_that.errorMessage,_that.data);case _:
+return $default(_that.isLoading,_that.errorMessage,_that.data,_that.clearError);case _:
   return orElse();
 
 }
@@ -179,10 +180,10 @@ return $default(_that.isLoading,_that.errorMessage,_that.data);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool isLoading,  String? errorMessage,  T? data)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool isLoading,  String? errorMessage,  T? data,  bool? clearError)  $default,) {final _that = this;
 switch (_that) {
 case _BaseState():
-return $default(_that.isLoading,_that.errorMessage,_that.data);case _:
+return $default(_that.isLoading,_that.errorMessage,_that.data,_that.clearError);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -199,10 +200,10 @@ return $default(_that.isLoading,_that.errorMessage,_that.data);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool isLoading,  String? errorMessage,  T? data)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool isLoading,  String? errorMessage,  T? data,  bool? clearError)?  $default,) {final _that = this;
 switch (_that) {
 case _BaseState() when $default != null:
-return $default(_that.isLoading,_that.errorMessage,_that.data);case _:
+return $default(_that.isLoading,_that.errorMessage,_that.data,_that.clearError);case _:
   return null;
 
 }
@@ -214,12 +215,13 @@ return $default(_that.isLoading,_that.errorMessage,_that.data);case _:
 
 
 class _BaseState<T> implements BaseState<T> {
-  const _BaseState({this.isLoading = false, this.errorMessage, this.data});
+  const _BaseState({this.isLoading = false, this.errorMessage, this.data, this.clearError});
   
 
 @override@JsonKey() final  bool isLoading;
 @override final  String? errorMessage;
 @override final  T? data;
+@override final  bool? clearError;
 
 /// Create a copy of BaseState
 /// with the given fields replaced by the non-null parameter values.
@@ -231,18 +233,18 @@ _$BaseStateCopyWith<T, _BaseState<T>> get copyWith => __$BaseStateCopyWithImpl<T
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _BaseState<T>&&(identical(other.isLoading, isLoading) || other.isLoading == isLoading)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage)&&const DeepCollectionEquality().equals(other.data, data));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _BaseState<T>&&(identical(other.isLoading, isLoading) || other.isLoading == isLoading)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage)&&const DeepCollectionEquality().equals(other.data, data)&&(identical(other.clearError, clearError) || other.clearError == clearError));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,isLoading,errorMessage,const DeepCollectionEquality().hash(data));
+    return Object.hash(runtimeType,isLoading,errorMessage,const DeepCollectionEquality().hash(data),clearError);
 }
 
 @override
 String toString() {
-    return 'BaseState<$T>(isLoading: $isLoading, errorMessage: $errorMessage, data: $data)';
+    return 'BaseState<$T>(isLoading: $isLoading, errorMessage: $errorMessage, data: $data, clearError: $clearError)';
 }
 
 
@@ -253,7 +255,7 @@ abstract mixin class _$BaseStateCopyWith<T,$Res> implements $BaseStateCopyWith<T
   factory _$BaseStateCopyWith(_BaseState<T> value, $Res Function(_BaseState<T>) _then) = __$BaseStateCopyWithImpl;
 @override @useResult
 $Res call({
- bool isLoading, String? errorMessage, T? data
+ bool isLoading, String? errorMessage, T? data, bool? clearError
 });
 
 
@@ -270,12 +272,13 @@ class __$BaseStateCopyWithImpl<T,$Res>
 
 /// Create a copy of BaseState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? isLoading = null,Object? errorMessage = freezed,Object? data = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? isLoading = null,Object? errorMessage = freezed,Object? data = freezed,Object? clearError = freezed,}) {
   return _then(_BaseState<T>(
 isLoading: null == isLoading ? _self.isLoading : isLoading // ignore: cast_nullable_to_non_nullable
 as bool,errorMessage: freezed == errorMessage ? _self.errorMessage : errorMessage // ignore: cast_nullable_to_non_nullable
 as String?,data: freezed == data ? _self.data : data // ignore: cast_nullable_to_non_nullable
-as T?,
+as T?,clearError: freezed == clearError ? _self.clearError : clearError // ignore: cast_nullable_to_non_nullable
+as bool?,
   ));
 }
 

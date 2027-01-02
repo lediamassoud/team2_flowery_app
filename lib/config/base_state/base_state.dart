@@ -8,5 +8,6 @@ abstract class BaseState<T> with _$BaseState<T> {
     @Default(false) bool isLoading,
     String? errorMessage,
     T? data,
+    bool? clearError,
   }) = _BaseState<T>;
 }
