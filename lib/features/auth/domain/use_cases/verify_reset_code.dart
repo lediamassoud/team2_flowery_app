@@ -3,6 +3,6 @@ import 'package:injectable/injectable.dart';
 
 @injectable
 class VerifyResetCode {
-  AuthRepo _authRepo;
+  final AuthRepo _authRepo;
   VerifyResetCode(this._authRepo);
 }

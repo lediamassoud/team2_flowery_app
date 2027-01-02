@@ -3,6 +3,6 @@ import 'package:injectable/injectable.dart';
 
 @injectable
 class ResetPasswordUseCase {
-  AuthRepo _authRepo;
+  final AuthRepo _authRepo;
   ResetPasswordUseCase(this._authRepo);
 }

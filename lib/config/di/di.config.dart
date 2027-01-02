@@ -54,9 +54,23 @@ extension GetItInjectableX on _i174.GetIt {
     gh.singleton<_i227.TokenService>(
       () => _i227.TokenService(gh<_i558.FlutterSecureStorage>()),
     );
-    gh.factory<_i170.AuthRepo>(() => _i984.AuthRepoImpl());
+    gh.singleton<_i815.AuthInterceptor>(
+      () => _i815.AuthInterceptor(gh<_i227.TokenService>()),
+    );
+    gh.singleton<_i361.Dio>(
+      () => dioModule.dio(
+        gh<_i815.AuthInterceptor>(),
+        gh<_i754.LoggerInterceptor>(),
+      ),
+    );
+    gh.singleton<_i192.AuthApiClient>(
+      () => _i192.AuthApiClient(gh<_i361.Dio>()),
+    );
     gh.factory<_i432.AuthRemoteDataSource>(
-      () => _i411.AuthRemoteDataSourceImpl(),
+      () => _i411.AuthRemoteDataSourceImpl(gh<_i192.AuthApiClient>()),
+    );
+    gh.factory<_i170.AuthRepo>(
+      () => _i984.AuthRepoImpl(gh<_i432.AuthRemoteDataSource>()),
     );
     gh.factory<_i483.ForgetPasswordUseCase>(
       () => _i483.ForgetPasswordUseCase(gh<_i170.AuthRepo>()),
@@ -72,18 +86,6 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i1019.VerifyResetCode>(
       () => _i1019.VerifyResetCode(gh<_i170.AuthRepo>()),
-    );
-    gh.singleton<_i815.AuthInterceptor>(
-      () => _i815.AuthInterceptor(gh<_i227.TokenService>()),
-    );
-    gh.singleton<_i361.Dio>(
-      () => dioModule.dio(
-        gh<_i815.AuthInterceptor>(),
-        gh<_i754.LoggerInterceptor>(),
-      ),
-    );
-    gh.lazySingleton<_i192.AuthApiClient>(
-      () => _i192.AuthApiClient(gh<_i361.Dio>()),
     );
     return this;
   }
